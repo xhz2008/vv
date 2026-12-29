@@ -366,12 +366,12 @@ def main():
         source_tag = "+".join(sorted(cand.sources))
         if cand.colo:
             source_tag = f"{source_tag}-{cand.colo}"
-        lines.append(f"{cand.key}#{group}-{counters[group]}#{source_tag}")
+        lines.append(f"{cand.key}#{group}-{counters[group]}#{source_tag}-31tj")
         # 运营商组头部 IP 额外输出非标端口变体，绕开 443 QoS
         alt_port = CARRIER_ALT_PORT.get(group)
         if alt_port and cand.port == 443 and group_rank[group] <= ALT_PORT_TOP:
             counters[group] += 1
-            lines.append(f"{cand.ip}:{alt_port}#{group}-{counters[group]}#{source_tag}-alt")
+            lines.append(f"{cand.ip}:{alt_port}#{group}-{counters[group]}#{source_tag}-alt-31tj")
 
     with open("ip.txt.tmp", "w", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")
